@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7F00FF" />
+    <meta name="description" content="Accessible, practical learning for every learner." />
+    <title>LearnEasy — Learning that includes everyone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/practice-enhancements.css" />
+    <link rel="stylesheet" href="styles/platform-features.css" />
+    <link rel="stylesheet" href="styles/course-enhancements.css" />
+    <link rel="stylesheet" href="styles/dashboard.css" />
+  </head>
+  <body>
+    <div id="app"><p role="status" style="padding:24px;text-align:center">Loading LearnEasy…</p></div>
+    <div class="a11y">
+      <div id="access" class="accessPanel" role="dialog" aria-label="Accessibility tools">
+        <div class="ap-head"><span class="ap-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zM7.5 11h9M12 11v6M9.5 20l2.5-3 2.5 3"/></svg></span><div><h3>Accessibility tools</h3><p>Make LearnEasy work for you.</p></div><button class="ap-close" type="button" aria-label="Close accessibility tools" onclick="document.getElementById('access').classList.remove('show');document.querySelector('.accessBtn').setAttribute('aria-expanded','false')">×</button></div>
+        <div class="ap-group"><span class="ap-label">Text size</span>
+          <div class="ap-stepper"><button type="button" class="ap-step" onclick="font(-1)" aria-label="Decrease text size">A<sup>−</sup></button><span class="ap-step-mid" aria-hidden="true">Aa</span><button type="button" class="ap-step" onclick="font(1)" aria-label="Increase text size">A<sup>+</sup></button></div></div>
+        <div class="ap-group ap-display"><span class="ap-label">Display</span>
+          <button type="button" class="ap-toggle" data-ap="high" role="switch" aria-checked="false" onclick="document.body.classList.toggle('high')"><span class="ap-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18"/></svg></span><span class="ap-text"><b>High contrast</b><small>Stronger colours and borders</small></span><i class="ap-switch" aria-hidden="true"></i></button>
+          <button type="button" class="ap-toggle" data-ap="dys" role="switch" aria-checked="false" onclick="document.body.classList.toggle('dys')"><span class="ap-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 11 5h2l6 14M8 14h8"/></svg></span><span class="ap-text"><b>Reading font</b><small>Easier-to-read letter shapes</small></span><i class="ap-switch" aria-hidden="true"></i></button>
+          <button type="button" class="ap-toggle" data-ap="dark" role="switch" aria-checked="false" onclick="document.body.classList.toggle('dark')"><span class="ap-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="ap-text"><b>Dark mode</b><small>Softer on the eyes at night</small></span><i class="ap-switch" aria-hidden="true"></i></button>
+          <button type="button" class="ap-toggle" data-ap="large" data-large-controls role="switch" aria-checked="false"><span class="ap-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v8H4zM8 12h8"/></svg></span><span class="ap-text"><b>Larger controls</b><small>Bigger buttons and tap targets</small></span><i class="ap-switch" aria-hidden="true"></i></button></div>
+        <div class="ap-group ap-voice-group"><span class="ap-label">Voice</span>
+          <button type="button" class="ap-toggle ap-voice" data-ap="voice" role="switch" aria-checked="false" onclick="voice()"><span class="ap-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4"/></svg></span><span class="ap-text"><b class="ap-voice-label">Voice navigation</b><small>Say “courses”, “next lesson”, “help”</small></span><i class="ap-switch" aria-hidden="true"></i></button></div>
+      </div>
+      <button class="accessBtn" type="button" title="Accessibility tools" aria-label="Accessibility settings" aria-controls="access" aria-expanded="false" onclick="const panel=document.getElementById('access');const open=!panel.classList.contains('show');panel.classList.toggle('show',open);this.setAttribute('aria-expanded',String(open))"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><circle cx="12" cy="7.2" r="1.25"/><path d="M6.8 10.4h10.4M12 10.6v7.1m-3.6-5.1L6.8 18m8.4-5.4 2.1 5.4"/></svg></button>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js'"></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js'"></script>
+    <script src="legacy-app.js"></script>
+    <script src="course-enhancements.js"></script>
+    <script src="course-curriculum.js"></script>
+    <script src="framework-curriculum.js"></script>
+    <script src="expanded-curriculum.js"></script>
+    <script src="course-additions.js"></script>
+    <script src="video-player.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="api-client.js"></script>
+    <script src="locale.js"></script>
+    <script src="locale-complete.js"></script>
+    <script src="practice-enhancements.js"></script>
+    <script src="platform-features.js"></script>
+    <script type="module" src="firebase-client.js"></script>
+    <script src="react-app.js"></script>
+  </body>
+</html>
