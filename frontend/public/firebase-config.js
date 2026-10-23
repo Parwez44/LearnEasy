@@ -7,4 +7,4 @@ window.LEARNEASY_FIREBASE_CONFIG = {
   appId: "1:115681110644:web:ff41b4462ff5e13f11ff21"
 };
 // Keep the API on the same origin so this configuration also works after deployment.
-window.LEARNEASY_API_URL = '';
+window.LEARNEASY_API_URL = 'https://learneasy-backend.onrender.com';
