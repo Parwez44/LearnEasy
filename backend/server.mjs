@@ -332,8 +332,16 @@ export function createHandler({store=new Store(process.env.DATABASE_PATH||resolv
   };
 }
 
-export function createApp(options={}){return httpCreateServer(createHandler(options));}
 
-if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  const app=createApp();const port=Number(process.env.PORT||4173);app.listen(port,'127.0.0.1',()=>console.log(`LearnEasy server ready at http://127.0.0.1:${port}`));
+export function createApp(options={}) {
+  return httpCreateServer(createHandler(options));
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const app = createApp();
+  const port = Number(process.env.PORT || 4173);
+
+  app.listen(port, '0.0.0.0', () => {
+    console.log(`LearnEasy server ready on port ${port}`);
+  });
 }
