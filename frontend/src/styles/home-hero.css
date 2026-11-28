@@ -1,0 +1,77 @@
+/* Home hero: headline row on top, full-width photo of learners below. */
+.home-hero {
+  background: var(--lav);
+  padding: 56px 0 64px;
+}
+
+.home-hero h1 span {
+  color: var(--p);
+}
+
+.home-hero-stack {
+  display: block;
+}
+
+/* Headline on the left; intro, buttons and languages on the right */
+.home-hero-stack .home-hero-copy {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  column-gap: 48px;
+  align-items: end;
+}
+
+.home-hero-stack .home-hero-copy h1 {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  margin: 0;
+  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+}
+
+.home-hero-stack .home-hero-copy > :not(h1) {
+  grid-column: 2;
+}
+
+.home-hero-stack .home-hero-copy p {
+  margin: 0 0 20px;
+  font-size: 17px;
+}
+
+.home-hero-photo {
+  margin: 40px 0 0;
+}
+
+.home-hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+  background: #fbe1cf;
+}
+
+.dark .home-hero {
+  background: #2a211c;
+}
+
+@media (max-width: 880px) {
+  .home-hero-stack .home-hero-copy {
+    display: block;
+  }
+
+  .home-hero-stack .home-hero-copy h1 {
+    margin-bottom: 16px;
+  }
+
+  .home-hero-photo {
+    margin-top: 28px;
+  }
+
+  .home-hero-photo img {
+    border-radius: 18px;
+  }
+}
+
+/* Inner-page headings: smaller than the home hero */
+.pagehero h1 {
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+}
