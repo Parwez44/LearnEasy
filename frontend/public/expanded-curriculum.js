@@ -155,11 +155,11 @@ function extraExample(course,title,index){
   if(/grid|subgrid/.test(t))return '.courses { display:grid; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); gap:1rem; }';
   if(/breakpoint|responsive|container/.test(t))return '@container course (min-width:32rem) {\n  .card { display:grid; grid-template-columns:8rem 1fr; }\n}';
   if(/motion|animation|transition/.test(t))return '@media (prefers-reduced-motion:reduce) {\n  *,*::before,*::after { scroll-behavior:auto; transition:none; }\n}';
-  if(/focus/.test(t))return ':focus-visible {\n  outline:3px solid #7F00FF;\n  outline-offset:3px;\n}';
-  if(/token|theme|layer|color/.test(t))return ':root { --brand:#7F00FF; --space-card:1.25rem; }\n.card { color:var(--text); padding:var(--space-card); }';
+  if(/focus/.test(t))return ':focus-visible {\n  outline:3px solid #c2410c;\n  outline-offset:3px;\n}';
+  if(/token|theme|layer|color/.test(t))return ':root { --brand:#c2410c; --space-card:1.25rem; }\n.card { color:var(--text); padding:var(--space-card); }';
   if(/type|typography|fluid/.test(t))return 'h1 { font-size:clamp(2rem,5vw,4rem); }\nbody { line-height:1.6; }';
   if(/logical/.test(t))return '.card { margin-inline:auto; padding-block:1rem; border-inline-start:3px solid var(--brand); }';
-  return '.lesson-card {\n  max-width:100%;\n  padding:1.25rem;\n  border:1px solid #e8dff0;\n  border-radius:1rem;\n}';
+  return '.lesson-card {\n  max-width:100%;\n  padding:1.25rem;\n  border:1px solid #f0e5df;\n  border-radius:1rem;\n}';
  }
  if(course==='JavaScript Essentials'){
   if(/async|promise|fetch|abort/.test(t))return 'async function loadCourses(signal) {\n  try {\n    const response = await fetch("/api/courses", { signal });\n    if (!response.ok) throw new Error("Request failed");\n    return await response.json();\n  } catch (error) {\n    if (error.name !== "AbortError") showRetryMessage();\n  }\n}';

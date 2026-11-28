@@ -5,11 +5,11 @@
     'CSS & Responsive Design': [
       ['CSS custom properties and design tokens',
         'A custom property stores a reusable value under a name that begins with two hyphens. Define design tokens on :root for values shared across a site, then read them with var(). A token can also be overridden on a component or theme container, which makes a consistent palette easier to maintain.',
-        ':root {\n  --color-brand: #7F00FF;\n  --space-card: 1rem;\n}\n.course-card {\n  border-color: var(--color-brand);\n  padding: var(--space-card);\n}',
+        ':root {\n  --color-brand: #c2410c;\n  --space-card: 1rem;\n}\n.course-card {\n  border-color: var(--color-brand);\n  padding: var(--space-card);\n}',
         'Create three tokens for a brand color, a surface color, and spacing. Use them in two components, then change one token and observe both components update.'],
       ['Pseudo-classes and interactive states',
         'Pseudo-classes select an element when it is in a state, such as :hover, :focus-visible, :disabled, or :checked. They let the browser expose interaction feedback without adding extra markup. Give keyboard focus a clear outline and ensure the state remains understandable without color alone.',
-        '.action:hover { transform: translateY(-1px); }\n.action:focus-visible {\n  outline: 3px solid #7F00FF;\n  outline-offset: 3px;\n}\n.action:disabled { opacity: .55; }',
+        '.action:hover { transform: translateY(-1px); }\n.action:focus-visible {\n  outline: 3px solid #c2410c;\n  outline-offset: 3px;\n}\n.action:disabled { opacity: .55; }',
         'Style a button’s hover, keyboard-focus, and disabled states. Check it with both a mouse and the Tab key, and confirm its label still explains what it does.']
     ],
     'JavaScript Essentials': [
