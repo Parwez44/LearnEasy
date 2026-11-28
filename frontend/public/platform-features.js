@@ -29,7 +29,7 @@
     const cert=(window.LEARNEASY_CERTIFICATES||[]).find(item=>item.id===id);if(!cert){window.msg?.('Certificate was not found.');return;}
     const name=window.LEARNEASY_CERTIFICATE_NAME||'LearnEasy learner',label=certificateLabels(cert);
     const W=1600,H=1131,canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const c=canvas.getContext('2d');
-    const sans='"DM Sans","Segoe UI","Noto Sans Devanagari",Arial,sans-serif',violet='#c2410c',ink='#2a2420',muted='#726c68';
+    const sans='Poppins,"Segoe UI","Noto Sans Devanagari",Arial,sans-serif',violet='#c2410c',ink='#2a2420',muted='#726c68';
     const fit=(text,size,weight,max)=>{let px=size;c.font=`${weight} ${px}px ${sans}`;while(c.measureText(text).width>max&&px>24){px-=2;c.font=`${weight} ${px}px ${sans}`;}return px;};
     const center=(text,y,size,weight,color,max=1180,spacing=0)=>{fit(text,size,weight,max);c.fillStyle=color;c.textAlign='center';c.letterSpacing=spacing+'px';c.fillText(text,W/2,y);c.letterSpacing='0px';};
     c.fillStyle='#fff';c.fillRect(0,0,W,H);
