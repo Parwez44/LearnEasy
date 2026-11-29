@@ -1,94 +1,84 @@
 # LearnEasy
 
-LearnEasy is an inclusive learning platform for independent learners, institutions, and educators. The interface uses a violet `#7F00FF` and white SaaS design, with English, Hindi, and Marathi support.
+LearnEasy is a coding platform for people who usually get left out of online courses. You can learn in English, Hindi or Marathi, and use it with a screen reader, a keyboard or your voice.
 
-## Technology stack
+Live site: https://learneasy-frontend-gray.vercel.app
 
-- **Frontend:** React 18 mounts the application, with JavaScript feature modules and CSS. The project uses a small static build script rather than JSX or a frontend bundler.
-- **Backend:** Node.js 24+ with the built-in HTTP server and `node:sqlite` for account, progress, activity, and certificate data.
-- **Sign-in:** Firebase Authentication with Google sign-in. The backend verifies Firebase ID tokens before serving private API data.
-- **Practice:** HTML, CSS, and JavaScript run in a sandboxed browser preview. SQL practice uses sql.js in the browser.
-- **Database:** SQLite is the runtime database. React, Node.js, Express, and MongoDB are also covered by LearnEasy courses; Express and MongoDB are not used by the current application backend.
+## Why we built it
 
-## Access and roles
+In July 2026 we taught a class at an NGO. Most of the learners were keen, but the tools we had weren't built for them. Everything was in English, the text was small, and nothing worked well with assistive tech. LearnEasy is what we built after that class.
 
-Only **Home**, **About Us**, **Privacy**, **Terms**, and the **sign-in page** are public. The course catalogue, course lessons, practice, student and teacher dashboards, careers and schemes, certificates, achievements, and accessibility preferences require a signed-in account. After sign-in, LearnEasy returns the learner to the page they originally requested.
+## What it does
 
-Every signed-in account receives an individual learner profile. Teacher access is assigned on the backend from the verified email allowlist in `backend/teacher-allowlist.mjs`. The current pilot teacher is `parwez4400@gmail.com`, assigned to `learneasy-pilot`. Learner accounts without an institution assignment are enrolled in that pilot institution so its verified teacher can see their progress. Teachers only see learner accounts assigned to their institution; client-provided role or institution values are not trusted.
+- 10 courses: HTML, CSS, JavaScript, React, Node.js, Express, SQL, MongoDB, accessible design and basic digital skills. Each course has beginner, intermediate and advanced levels, 303 lessons in total.
+- Lessons come with theory, examples, practice tasks and an embedded video.
+- A coding practice area where HTML, CSS and JavaScript run in a sandboxed preview, and SQL runs in the browser with sql.js. Error messages are explained in simple Hindi and Marathi too.
+- A certificate for every level you finish, plus one for the full course. You can download them as PNGs or print them.
+- A student dashboard with progress and streaks, and a teacher dashboard where teachers see the learners in their institution.
+- A Careers & Schemes page with links to government schemes and job resources.
+- Accessibility settings: text size, high contrast, a reading-friendly font, larger controls, keyboard navigation and voice navigation with read-aloud (where the browser's speech API supports it).
 
-## Project structure
+## Tech stack
 
-```text
-LearnEasy/
-├── README.md
-├── frontend/
-│   ├── index.html                 # App shell and React runtime loader
-│   ├── package.json               # Frontend build command
-│   ├── build.mjs                  # Copies source assets into dist/
-│   ├── src/
-│   │   ├── App.js                 # React root and route-render bridge
-│   │   └── styles/                # Frontend stylesheets
-│   ├── public/                    # JavaScript modules, course data, Firebase client
-│   └── dist/                      # Built frontend served by the backend
-└── backend/
-    ├── server.mjs                 # HTTP API, Firebase token checks, static hosting
-    ├── server.test.mjs            # API and data-isolation integration tests
-    ├── frontend.test.mjs          # Frontend and full-stack feature tests
-    ├── teacher-allowlist.mjs      # Verified teacher email-to-institution mapping
-    ├── package.json
-    └── .env.example
-```
+- **Frontend:** React 18, plain JavaScript modules and CSS. There's no bundler; `build.mjs` just copies files into `dist/`.
+- **Backend:** Node.js 24 with the built-in HTTP server and `node:sqlite`.
+- **Auth:** Firebase Authentication (Google sign-in). The backend checks the Firebase ID token on every private request.
+- **Hosting:** the frontend is on Vercel.
 
-The backend creates `backend/data/learneasy.sqlite` on first run. Local databases, Firebase secrets, and other runtime data are not included in this archive.
+Express and MongoDB are only taught in the courses. The app itself doesn't use them.
 
-## Included features
+## Running it locally
 
-- Ten learning tracks, each with beginner, intermediate, and advanced lessons, theory, examples, practice tasks, and lesson videos. Videos play inside the lesson page using the YouTube IFrame Player API (`frontend/public/video-player.js`). If an uploader has disabled embedding for a video, the player automatically tries the next video listed for that course and only shows a "Watch on YouTube" fallback card when none can be embedded. Edit `LESSON_VIDEOS` in that file to change the videos; open the site via `http://127.0.0.1:4173` (not by double-clicking `index.html`), because YouTube refuses to play embeds from `file://` pages.
-- Account-specific lesson completion, progress dashboards, and teacher reporting.
-- Certificates: one for each level a learner finishes (Beginner, Intermediate, Advanced) and one more for completing the whole course. Each can be downloaded as a PNG or printed from the Certificates page. Existing databases are migrated automatically.
-- Student and institution-scoped teacher dashboards populated by the backend.
-- HTML, CSS, JavaScript, and SQL practice, with localized beginner-friendly error explanations in Hindi and Marathi.
-- English, Hindi, and Marathi interface support; voice navigation uses the browser speech API when available.
-- Accessibility controls for text size, contrast, reading font, keyboard navigation, and larger controls.
-- Careers and schemes resource links, About Us, and responsive layouts.
+You need Node.js 24 or newer.
 
-## Requirements
-
-- Node.js 24 or newer. The backend uses the built-in `node:sqlite` module.
-- A modern browser with internet access for the pinned React runtime, Google Fonts, YouTube videos, Firebase sign-in, and the optional sql.js download.
-- Firebase Web App configuration and a Firebase project ID for live Google authentication and private API use. The app can be built and its automated tests run without Firebase credentials.
-
-## Build, test, and run
-
-From the extracted `LearnEasy` folder, use PowerShell:
-
-```powershell
+```bash
+# build the frontend
 cd frontend
 npm run build
-cd ..\backend
+
+# set up and start the backend
+cd ../backend
+cp .env.example .env      # on Windows: copy .env.example .env
 npm test
 npm start
 ```
 
-Open `http://127.0.0.1:4173`. The backend serves both the built frontend and API from one origin. The test suite uses isolated in-memory databases and checks the frontend-to-backend flow, private-route access rules, course progress, account isolation, teacher permissions, certificates, practice tools, language/accessibility wiring, course content, and static asset delivery.
+Then open http://127.0.0.1:4173. The backend serves both the site and the API.
 
-## Configure Firebase Google sign-in
+Use that address rather than opening `index.html` directly, because YouTube won't play embedded videos on `file://` pages.
 
-1. Create a Firebase project, register a Web App, enable Google under **Authentication → Sign-in method**, and add `localhost` and `127.0.0.1` as authorized domains.
-2. Replace the placeholder values in `frontend/public/firebase-config.js` with the Web App API key, auth domain, project ID, and app ID.
-3. Set `FIREBASE_PROJECT_ID` to the same project ID before starting the backend. In PowerShell:
+The SQLite database is created at `backend/data/learneasy.sqlite` the first time the server runs.
 
-   ```powershell
-   $env:FIREBASE_PROJECT_ID = "your-firebase-project-id"
-   npm start
-   ```
+The tests use in-memory databases, so they don't touch your data and don't need Firebase.
 
-The backend reads environment variables directly; it does not load `.env` automatically. `backend/.env.example` lists optional settings. Keep private service-account credentials out of the frontend and archive. Firebase Web configuration is public by design; restrict the API key to the services and websites you use.
+## Setting up Firebase sign-in
 
-## Add a teacher
+1. Create a Firebase project and add a Web App.
+2. Turn on Google under **Authentication → Sign-in method**, and add `localhost` and `127.0.0.1` as authorised domains.
+3. Put your Web App config into `frontend/public/firebase-config.js`.
+4. Set `FIREBASE_PROJECT_ID` in `backend/.env` to the same project ID.
 
-Edit `backend/teacher-allowlist.mjs` and add the verified email and trusted institution ID to `TEACHER_INSTITUTIONS`. The backend normalizes email addresses and assigns the role after Firebase token verification. Do not set teacher roles or institution IDs from browser code.
+`backend/.env.example` also has optional settings for allowed origins and the database path.
 
-## Deployment notes
+## Adding a teacher
 
-This is a runnable application foundation, not a turnkey production launch. Before serving real learners, configure Firebase, use HTTPS, review privacy and retention requirements, configure persistent database storage and backups, and validate the deployment environment. SQLite is intended for a single server; multi-instance deployments should use a managed database.
+Teachers are added by email in `backend/teacher-allowlist.mjs`, each mapped to an institution ID. The role is assigned on the server after the user signs in, and the app never trusts a role sent from the browser.
+
+## Project structure
+
+```text
+frontend/
+  index.html          app shell
+  build.mjs           copies everything into dist/
+  src/App.js          React root
+  src/styles/         stylesheets
+  public/             feature modules, course content, translations, images
+backend/
+  server.mjs          API, token checks, static file hosting
+  teacher-allowlist.mjs
+  *.test.mjs          API and frontend tests
+```
+
+## Before using it with real learners
+
+This works fine for a pilot, but a real launch needs a few more things: HTTPS, a proper privacy policy and data retention plan, backups for the database, and a managed database if you run more than one server (SQLite only suits a single server).
