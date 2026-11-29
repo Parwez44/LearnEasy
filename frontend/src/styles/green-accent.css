@@ -121,3 +121,78 @@
   background: var(--g-soft);
   color: var(--g-dark);
 }
+
+/* ---------- Dashboard: achievement stats ---------- */
+.kpi-card.is-achievement .kpi-icon {
+  background: var(--g-soft);
+  color: var(--g);
+}
+
+/* ---------- Coding practice: status pill ---------- */
+.result-status[data-state="ok"] {
+  background: var(--g-soft);
+  color: var(--g-dark);
+}
+
+.result-status[data-state="error"] {
+  background: #fdeee6;
+  color: #9a3412;
+}
+
+.result-status[data-state="running"] {
+  background: #faf5f2;
+  color: #6e6560;
+}
+
+/* ---------- Certificates: verified badge ---------- */
+.earned-certificate .tag.cert-verified {
+  background: var(--g-soft);
+  color: var(--g-dark);
+  border-color: transparent;
+}
+
+/* ---------- Careers & Schemes: start-here card ---------- */
+.resource-start {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 22px 0;
+  padding: 26px 30px;
+  border-radius: 20px;
+  background: var(--g);
+  color: #fff;
+}
+
+.resource-start h2 {
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+}
+
+.resource-start p {
+  margin: 0;
+  max-width: 560px;
+  color: #d6eeea;
+}
+
+.resource-start .btn {
+  flex: none;
+  background: #fff;
+  border-color: #fff;
+  color: var(--g-dark);
+  box-shadow: none;
+}
+
+.resource-start .btn:hover {
+  background: var(--g-soft);
+  border-color: var(--g-soft);
+}
+
+@media (max-width: 760px) {
+  .resource-start {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+}
