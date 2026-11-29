@@ -1,0 +1,123 @@
+/*
+  Green is the secondary accent. Orange stays the main brand colour (buttons, nav, hero).
+  Green is used for two things only:
+    1. the "teach here" highlight card on the home page
+    2. progress and completion (bars, rings, done badges), because green already reads as "done"
+  #0f766e on white is 5.5:1, so white text on it passes WCAG AA.
+*/
+:root {
+  --g: #0f766e;
+  --g-dark: #0b5c56;
+  --g-soft: #e3f2ef;
+}
+
+/* ---------- Learn here / Teach here ---------- */
+.home-paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.home-path {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 32px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.home-path h2 {
+  margin: 4px 0 0;
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+}
+
+.home-path p {
+  margin: 0 0 8px;
+  max-width: 440px;
+  color: var(--muted);
+}
+
+.home-path .btn {
+  margin-top: auto;
+}
+
+.home-path-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--lav);
+  color: var(--p);
+}
+
+.home-path-teach {
+  background: var(--g);
+  border-color: var(--g);
+  color: #fff;
+}
+
+.home-path-teach h2 {
+  color: #fff;
+}
+
+.home-path-teach p {
+  color: #d6eeea;
+}
+
+.home-path-teach .home-path-icon {
+  background: #ffffff1f;
+  color: #fff;
+}
+
+.home-path-teach .btn {
+  background: #fff;
+  border-color: #fff;
+  color: var(--g-dark);
+  box-shadow: none;
+}
+
+.home-path-teach .btn:hover {
+  background: var(--g-soft);
+  border-color: var(--g-soft);
+  color: var(--g-dark);
+}
+
+.dark .home-path-learn {
+  background: #2c2724;
+  border-color: #4a4440;
+}
+
+@media (max-width: 760px) {
+  .home-paths {
+    grid-template-columns: 1fr;
+  }
+
+  .home-path {
+    padding: 24px;
+  }
+}
+
+/* ---------- Progress and completion ---------- */
+.bar i,
+.cl-bar i,
+.progress-detail .bar i,
+.week-dots i.done {
+  background: var(--g);
+}
+
+.ring-progress {
+  stroke: var(--g);
+}
+
+.summary-progress b {
+  color: var(--g);
+}
+
+.cl-badge.done {
+  background: var(--g-soft);
+  color: var(--g-dark);
+}
