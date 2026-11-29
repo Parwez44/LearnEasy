@@ -73,3 +73,19 @@ h2,
 .pagehero h1 {
   font-size: clamp(2.1rem, 4vw, 3.2rem);
 }
+
+/* Desktop: the hero fills the first screen below the header */
+@media (min-width: 881px) {
+  .home-hero {
+    --top-h: 72px;
+    min-height: calc(100vh - var(--top-h));
+    min-height: calc(100svh - var(--top-h));
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  .home-hero > .home-hero-stack {
+    width: 100%;
+  }
+}
